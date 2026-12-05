@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: studenthub-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: studenthub
+      POSTGRES_USER: studenthub
+      POSTGRES_PASSWORD: studenthub_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - studenthub-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U studenthub -d studenthub"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  studenthub-data:
+

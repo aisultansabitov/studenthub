@@ -64,7 +64,7 @@
         </article>
         <article class="stat-card">
           <div class="stat-top"><span>Направления</span><span class="stat-symbol violet">⌘</span></div>
-          <div class="stat-number">{{ courseCount }}</div>
+          <div class="stat-number">{{ specialtyCount }}</div>
           <div class="stat-foot"><span class="stat-dot violet-dot"></span> представлены в списке</div>
         </article>
         <article class="stat-card stat-card-note">
@@ -140,7 +140,9 @@
 
         <footer class="table-footer">
           <span>Показано <strong>{{ filteredStudents.length }}</strong> из <strong>{{ students.length }}</strong> записей</span>
-          <span class="footer-status"><span class="status-dot"></span> Данные синхронизированы</span>
+          <span class="footer-status" *ngIf="isLoading"><span class="status-dot loading-dot"></span> Подключаемся...</span>
+          <span class="footer-status" *ngIf="!isLoading && isConnected"><span class="status-dot"></span> Данные загружены</span>
+          <span class="footer-status" *ngIf="!isLoading && !isConnected"><span class="status-dot offline-dot"></span> Нет соединения</span>
         </footer>
       </section>
 

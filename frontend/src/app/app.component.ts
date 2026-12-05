@@ -17,6 +17,7 @@ export class AppComponent implements OnInit {
 
   students: Student[] = [];
   isLoading = true;
+  isConnected = false;
   isSaving = false;
   modalOpen = false;
   search = '';
@@ -40,8 +41,8 @@ export class AppComponent implements OnInit {
     );
   }
 
-  get courseCount(): number {
-    return new Set(this.students.map(student => student.course)).size;
+  get specialtyCount(): number {
+    return new Set(this.students.map(student => student.specialty)).size;
   }
 
   loadStudents(): void {
@@ -50,9 +51,11 @@ export class AppComponent implements OnInit {
     this.studentService.getAll().subscribe({
       next: students => {
         this.students = students;
+        this.isConnected = true;
         this.isLoading = false;
       },
       error: () => {
+        this.isConnected = false;
         this.errorMessage = 'Не удалось подключиться к API. Проверьте, что запущены сервер и PostgreSQL.';
         this.isLoading = false;
       }

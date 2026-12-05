@@ -98,6 +98,8 @@ tr:hover .row-actions, .row-actions:focus-within { opacity: 1; }
 .table-footer strong { color: #657187; font-weight: 650; }
 .footer-status { display: flex; align-items: center; gap: 6px; }
 .status-dot { width: 6px; height: 6px; }
+.loading-dot { background: #e5a83e; }
+.offline-dot { background: #dc6972; }
 .page-footer { margin-top: 19px; color: #a1aab8; font-size: 9px; text-align: center; }
 .page-footer span { padding: 0 5px; color: #c6ccd5; }
 .error-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 20px; border-top: 1px solid #f3d6d6; color: #a3424a; background: #fff7f7; font-size: 10px; }

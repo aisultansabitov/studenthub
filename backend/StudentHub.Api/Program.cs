@@ -157,7 +157,7 @@ app.MapDelete("/api/students/{id:long}", async (
         : Results.NoContent();
 });
 
-app.Run("http://0.0.0.0:5000");
+app.Run("http://0.0.0.0:5001");
 
 static NpgsqlCommand CreateStudentCommand(string sql, NpgsqlConnection connection, StudentRequest request)
 {

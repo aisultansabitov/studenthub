@@ -106,7 +106,7 @@ export class AppComponent implements OnInit {
       },
       error: (error: HttpErrorResponse) => {
         this.isSaving = false;
-        this.errorMessage = error.error?.message ?? 'Не удалось сохранить запись. Попробуйте ещё раз.';
+        this.errorMessage = this.getSaveErrorMessage(error);
       }
     });
   }
@@ -135,6 +135,47 @@ export class AppComponent implements OnInit {
 
   private emptyForm(): StudentForm {
     return { fullName: '', email: '', specialty: '', course: 1 };
+  }
+
+  private getSaveErrorMessage(error: HttpErrorResponse): string {
+    if (error.status === 0) {
+      return 'Нет связи с API. Проверь, что сервер запущен и CORS разрешает адрес страницы.';
+    }
+
+    const response = error.error as {
+      message?: unknown;
+      title?: unknown;
+      errors?: unknown;
+    } | null;
+
+    if (error.status === 409) {
+      return typeof response?.message === 'string'
+        ? response.message
+        : 'Студент с таким email уже существует.';
+    }
+
+    if (response?.errors && typeof response.errors === 'object') {
+      const messages = Object.values(response.errors).flatMap(value => {
+        if (Array.isArray(value)) {
+          return value.filter((item): item is string => typeof item === 'string');
+        }
+        return typeof value === 'string' ? [value] : [];
+      });
+
+      if (messages.length > 0) {
+        return `Проверь введённые данные: ${messages.join(' ')}`;
+      }
+    }
+
+    if (typeof response?.message === 'string' && response.message.trim()) {
+      return response.message;
+    }
+
+    if (typeof response?.title === 'string' && response.title.trim()) {
+      return response.title;
+    }
+
+    return error.message || 'Не удалось сохранить запись. Попробуй ещё раз.';
   }
 
   private showToast(message: string): void {

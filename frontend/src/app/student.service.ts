@@ -6,7 +6,7 @@ import { Student, StudentForm } from './student';
 @Injectable({ providedIn: 'root' })
 export class StudentService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:5000/api/students';
+  private readonly apiUrl = `${window.location.protocol}//${window.location.hostname}:5000/api/students`;
 
   getAll(): Observable<Student[]> {
     return this.http.get<Student[]>(this.apiUrl);
